@@ -15,12 +15,12 @@ text=(root/'docs/Manual-fa.md').read_text(encoding='utf-8-sig');chapters=[]
 for chunk in text.split('\n## ')[1:]:
  lines=chunk.strip().splitlines();chapters.append((lines[0],[l.strip() for l in lines[1:] if l.strip()]))
 rows=list(csv.reader((root/'docs/FEATURES.csv').read_text(encoding='utf-8-sig').splitlines()))[1:]
-chapters.append(('۲۹. فهرست کامل قابلیت‌ها و میزان پوشش',[f'{r[0]} | {r[1]}'+(' | '+r[2] if len(r)>2 and r[2] else '') for r in rows]))
+chapters.append(('۵۰. فهرست کامل قابلیت‌ها و میزان پوشش',[f'{r[0]} | {r[1]}'+(' | '+r[2] if len(r)>2 and r[2] else '') for r in rows]))
 class Book:
- def __init__(self,target,toc=None):self.c=canvas.Canvas(str(target),pagesize=(W,H));self.page=0;self.y=0;self.toc=toc;self.entries=[];self.c.setTitle('MAKAN STOCK | راهنمای کامل فارسی 1.3');self.c.setAuthor('Makan / MAKAN LAB');self.c.setSubject('Inventory and warehouse user manual, installation and feature status')
+ def __init__(self,target,toc=None):self.c=canvas.Canvas(str(target),pagesize=(W,H));self.page=0;self.y=0;self.toc=toc;self.entries=[];self.c.setTitle('MAKAN STOCK | راهنمای کامل فارسی 1.6.1');self.c.setAuthor('Makan / MAKAN LAB');self.c.setSubject('Inventory and warehouse user manual, installation and feature status')
  def new(self,label='راهنمای فارسی'):
   if self.page:self.c.showPage()
-  self.page+=1;self.y=H-82;c=self.c;c.setFillColor(HexColor('#060D18'));c.rect(0,H-49,W,49,fill=1,stroke=0);c.setFillColor(HexColor('#12D9A0'));c.setFont('fab',11);c.drawString(margin,H-30,'MAKAN STOCK');c.setFillColor(HexColor('#FFFFFF'));c.setFont('fa',9);c.drawRightString(W-margin,H-30,shape(label));c.setStrokeColor(HexColor('#D8E5E0'));c.line(margin,49,W-margin,49);c.setFont('fa',8);c.setFillColor(HexColor('#465C55'));c.drawString(margin,33,'makanlab.tech  |  v1.3.0');c.drawRightString(W-margin,33,shape('صفحه '+str(self.page)))
+  self.page+=1;self.y=H-82;c=self.c;c.setFillColor(HexColor('#060D18'));c.rect(0,H-49,W,49,fill=1,stroke=0);c.setFillColor(HexColor('#12D9A0'));c.setFont('fab',11);c.drawString(margin,H-30,'MAKAN STOCK');c.setFillColor(HexColor('#FFFFFF'));c.setFont('fa',9);c.drawRightString(W-margin,H-30,shape(label));c.setStrokeColor(HexColor('#D8E5E0'));c.line(margin,49,W-margin,49);c.setFont('fa',8);c.setFillColor(HexColor('#465C55'));c.drawString(margin,33,'makanlab.tech  |  v1.6.1');c.drawRightString(W-margin,33,shape('صفحه '+str(self.page)))
  def wrap(self,s,font,size,maxw):
   words=s.split();lines=[];line=''
   for word in words:
@@ -40,7 +40,7 @@ class Book:
    assert self.y>=75;self.y-=leading
   self.y-=9
  def render(self):
-  self.new('راهنمای نصب و استفاده');c=self.c;c.drawImage(str(root/'branding/logo-symbol.png'),W/2-95,H-335,190,190,mask='auto');self.y=H-375;self.para('ماکان استاک',True,27);self.para('مدیریت انبار و موجودی',True,18);self.para('راهنمای کامل فارسی | نسخه ۱.۳',False,13);self.y-=20;self.para('نصب ویندوز، نسخه پرتابل، آموزش عملیات، کاربران، پشتیبان، شبکه و فهرست امکانات');self.para('ساخته‌شده توسط ماکان | MAKAN LAB');self.para('`https://makanlab.tech/`');self.para('`makan20042002@gmail.com`');self.para('کد اصلی تحت مجوز MIT | بدون حسابداری و سامانه مودیان')
+  self.new('راهنمای نصب و استفاده');c=self.c;c.drawImage(str(root/'branding/logo-symbol.png'),W/2-95,H-335,190,190,mask='auto');self.y=H-375;self.para('برنامه انبارداری ماکان',True,27);self.para('مدیریت انبار و موجودی',True,18);self.para('راهنمای کامل فارسی | نسخه ۱.۶.۱',False,13);self.y-=20;self.para('نصب ویندوز، نسخه پرتابل، آموزش عملیات، کاربران، پشتیبان، شبکه و فهرست امکانات');self.para('ساخته‌شده توسط ماکان | MAKAN LAB');self.para('`https://makanlab.tech/`');self.para('`makan20042002@gmail.com`');self.para('کد اصلی تحت مجوز MIT | بدون حسابداری و سامانه مودیان')
   self.new('فهرست راهنما');self.para('فهرست فصل‌ها',True,19)
   for i,(title,_) in enumerate(chapters):
    page=self.toc[i][1] if self.toc else 0
@@ -52,3 +52,4 @@ class Book:
 Path('tmp/pdfs').mkdir(parents=True,exist_ok=True)
 entries=Book(Path('tmp/pdfs/manual-pass1.pdf')).render();Book(out,entries).render();shutil.copy2(out,root/'docs/AnbarOne-Guide-fa.pdf');shutil.copy2(out,root/'dist/manual-fa.pdf')
 print(out)
+

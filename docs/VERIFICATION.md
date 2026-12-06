@@ -1,27 +1,32 @@
-# MAKAN STOCK 1.3.0 — verification
+# MAKAN STOCK 1.6.1 — verification
 
-Tested 2026-10-18 on Windows x64, Node 22.23.2, bundled SQLite.
+Windows x64, 2026-10-19. Node22.23.2 / SQLite; Electron44.9.0. Original code MIT, upstream runtime licenses retained.
 
-## Automated application checks
+## Automated checks
 
-`node --test tests/*.test.mjs`: **65 passed, 0 failed**.
+`node --test tests/*.test.mjs`: **120 passed, 0 failed**. Includes earlier releases plus compensating receipt/issue/purchase/dispatch/transfer/return/relocation corrections, dependency protection, immutable handovers, partial loans, attachments/authorized download/backup round-trip, BOM cycle/atomic assembly/reversal, warehouse scope, physical capacity, recalls, blind cycle schedules/pause/cancel, normalized import deduplication, print-template validation, Solar Hijri digits/leap dates, weekday statistics and per-company authenticated consolidation.
 
-Coverage: FIFO/FEFO, expired/quarantined stock exclusions, serial uniqueness and in-transit tracking, reservations, partial purchases/dispatch/returns, stock conservation, atomic failures, idempotency, warehouse-scoped authorization, count approval/staleness, JSON checksum/restore/session behavior; variants and category cycles, bulk import, reorder/location rules, purchase and transfer approval separation, supplier quotes, layer cost and currency conversion, scanned picking, package weights and per-package line reconciliation, independent recount and return inspection, limited offline queue conflicts and user isolation, real XLSX round trips, API/session scopes, generated CSV ownership and automation, network configuration refusal gates.
+HTTP reliability test:30 concurrent issue requests against10 units produced10 successful commits and20 rejected requests, no overselling. Abrupt process termination/restart retained committed stock and handovers. Backup tampering was rejected. These are bounded synthetic tests, not an enterprise load certification.
 
-New release checks cover record-version edit conflicts (409), granular receive-only permissions preventing issue/dispatch, package-total rejection and two-package success, and rendering automation/about views against a fresh workspace. Shared src/dist domain files have identical SHA256 hashes. JavaScript syntax checks pass.
+## UI and desktop checks
 
-## Browser verification
+- Actual Persian UI: loan issued with Solar Hijri calendar picker, partial return recorded, quantities/recipient/time/note and outstanding balance checked. Print template saved; CODE128 label preview visually checked. No console warnings/errors in that workflow.
+- Compiled public Windows EXE launched standalone sandboxed company windows; renderer Node disabled. Separate company window and Stop All verified.
+- Public EXE --guide loaded the new Persian PDF inside its own viewer. Guide63 pages; new Persian pages rendered for layout inspection.
+- Authenticated company-consolidation engine tested using independent company accounts, warehouse-restricted user, HTML escaping and wrong-password rejection. Native credential-grid dialog compiled; no trusted customer HTTPS deployment or field user acceptance was performed.
 
-Isolated sample database; original user's 1.2 data untouched. Confirmed login, Persian/English direction, light/dark design, new MAKAN STOCK icon and branding, about/contact/license links, manual URL, creation of an automation rule, and pause state persisted after confirmation. Updated dashboard and about screenshots are actual application captures. Earlier 1.2 UI workflows were checked for receipt review/commit, barcode-verified picking, parcel weight, valuation and XLSX; these remain covered in domain/API regression tests.
+## Packaging acceptance
 
-## Windows installer and portable acceptance
+Installer and extracted source/portable acceptance results are recorded separately in RELEASE-ACCEPTANCE.md in the delivery folder. Release archives exclude data, accounts, SQLite, network.json and installed.json. Installer retains data on upgrade/uninstall. Use the final package checksums to identify delivered files.
 
-Real Inno Setup installer compiled with embedded x64 Node runtime, per-user privileges, bilingual messages, graphical branding and native C# launcher. In an isolated directory containing spaces, tested: actual silent installation, native executable startup, owner setup, installed data path, PDF response MIME/body, process reuse, upgrade while local server was running, preservation of account and destination-only product, audit verification, stop, and actual uninstall preserving SQLite. Silent tests do not open the manual; the interactive completion-page manual action is enabled by default and the file is bundled.
+## Limits
 
-Portable ZIP is tested after extraction in a separate folder for native launcher start, first setup, receive/stock persistence, PDF/license availability and restart. Release archives contain no data folder, credentials, private network settings or database. Source excludes Node binaries and generated executables.
+Live carrier/store/email integrations, SSO/MFA, AI/annual seasonality, full MRP, geometric path optimization and enterprise scale are not implemented/certified. Cycle tasks require manual generation. Signature images do not verify identity or legal validity. All printer/scanner/camera hardware, low-literacy/older-adult usability and external service delivery need customer field acceptance. Installer unsigned. Windows tests use isolated folders on this host, not a separate clean Windows machine.
 
-## Persian manual and limitations
 
-35-page PDF generated with embedded fonts and Persian shaping; all pages rendered to a contact sheet and representative cover, contents, dense workflow and appendix pages inspected for clipping and legibility. Full source text is provided.
+## 1.6.1 network verification
 
-No claim of enterprise certification, a guaranteed concurrent-user capacity, penetration testing, production recovery certification, encrypted database, physical scanner/camera compatibility, native mobile apps, or a trusted-certificate multi-device rollout. No real carrier/email integration or external public webhook receiver was tested. The 72-feature matrix retains **53 implemented, 14 partial, 4 planned and 1 intentionally excluded**. The installer is a real EXE but has no commercial digital signature. Publishing/uploading is left to the project owner.
+Two new integration scenarios run real trusted HTTPS using PEM and encrypted Windows-compatible PFX fixtures. Four independent authenticated sessions observe the same committed stock; viewer writes and warehouse-external actions denied. Secure session cookies, Host/Origin rejection, wrong certificate pin rejection before shutdown, local duplicate-server prevention and graceful HTTPS shutdown verified. No TLS trust, firewall or certificate-store setting changed on this machine. Configure-Network.ps1 and Check-Network.ps1 parsed for PowerShell syntax; actual customer certificate generation/trust distribution and four physical LAN computers still require field validation.
+
+Native public EXE --network-guide opened the13-page network PDF internally; updated full guide63 pages. Network guide pages rendered and inspected, including LTR commands and Persian typography.
+

@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';import {createCompany} from '../src/companies.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+async function start(data){let out='',child=spawn(process.execPath,['src/server.mjs'],{cwd:root,windowsHide:true,env:{...process.env,ANBAR_DATA:data,PORT:'0'},stdio:'pipe'});child.stdout.on('data',b=>out+=b);child.stderr.on('data',b=>out+=b);let exit=new Promise(r=>child.once('exit',r));for(let i=0;i<150&&!/127.0.0.1:(\d+)/.test(out);i++)await new Promise(r=>setTimeout(r,30));let port=out.match(/127.0.0.1:(\d+)/)?.[1];if(!port){child.kill();throw Error(out)}return {base:'http://127.0.0.1:'+port,stop:async()=>{child.kill();await exit}}}
+const post=(srv,url,b,cookie)=>fetch(srv.base+'/api/'+url,{method:'POST',headers:{connection:'close','content-type':'application/json',...(cookie?{cookie}:{})},body:JSON.stringify(b)});
+const get=(srv,url,cookie)=>fetch(srv.base+'/api/'+url,{headers:{connection:'close',...(cookie?{cookie}:{})}});
+test('company servers isolate accounts, cookies, inventory, API sessions and backups across restarts',async()=>{
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'makan-isolation15-')),a=createCompany(dir,'Alpha'),b=createCompany(dir,'Beta');let sa=await start(a.data),sb=await start(b.data);
+ try{const setup=async(srv,company)=>{let r=await post(srv,'setup',{username:'owner15',name:'Owner',password:'isolated-test-password15',company,demo:false});assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0]};let ca=await setup(sa,'Alpha'),cb=await setup(sb,'Beta');assert.notEqual(ca.split('=')[0],cb.split('=')[0]);let denied=await get(sb,'state',ca);assert.equal(denied.status,401);await denied.arrayBuffer();
+ let r=await post(sa,'actions',{type:'product',sku:'ALPHA-ONLY',name:'Alpha keyboard',unit:'pcs',price:1,currency:'IRR'},ca);assert.equal(r.status,200);const state=await r.json();assert.equal((await(await get(sb,'state',ca+'; '+cb)).json()).products.length,0);assert.equal((await(await get(sa,'state',ca+'; '+cb)).json()).products[0].sku,'ALPHA-ONLY');
+ const backupA=await(await get(sa,'backup',ca)).json(),backupB=await(await get(sb,'backup',cb)).json();assert.equal(backupA.state.settings.company,'Alpha');assert.equal(backupB.state.settings.company,'Beta');assert.equal(backupB.state.products.length,0);
+ // API permissions and derived warehouse scopes on new operational records.
+ let createdWarehouse=await(await post(sa,'actions',{type:'warehouse',name:'Alpha warehouse',en:'Alpha warehouse'},ca)).json();
+ let s=await(await post(sa,'actions',{type:'receive',product:state.products[0].id,warehouse:createdWarehouse.warehouses[0].id,qty:10},ca)).json();assert.equal(s.stock.length,1);
+ for(let file of ['advanced.mjs','advanced-ui.mjs']){const res=await fetch(sa.base+'/'+file,{headers:{connection:'close'}});assert.equal(res.status,200);await res.arrayBuffer();}
+ await sa.stop();sa=await start(a.data);r=await post(sa,'login',{username:'owner15',password:'isolated-test-password15'});ca=r.headers.get('set-cookie').split(';')[0];assert.equal((await(await get(sa,'state',ca)).json()).products[0].sku,'ALPHA-ONLY');assert.equal((await(await get(sb,'state',cb)).json()).products.length,0);
+ }finally{await Promise.all([sa.stop(),sb.stop()]);assert.ok(path.resolve(dir).startsWith(path.resolve(os.tmpdir())+path.sep));fs.rmSync(dir,{recursive:true,force:true})}
+});
+

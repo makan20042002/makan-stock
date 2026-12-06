@@ -1,10 +1,12 @@
+راهنمای مرحله‌به‌مرحله جدید: Network-Guide-fa.md و Network-Guide-fa.pdf. ابزار Configure-Network.ps1 برای گواهی PFX ویندوز و Check-Network.ps1 برای بررسی اتصال اضافه شده‌اند.
+
 # اجرای محلی، PWA و شبکه
 
-نسخه پیش‌فرض روی Windows x64، با Node و SQLite همراه بسته و بدون نیاز به نصب Node، اینترنت یا هاست اجرا می‌شود. فایل Start-AnbarOne.cmd را باز کنید. پورت آخر در data/port.json حفظ می‌شود تا نشانی میان‌بر مرورگر و PWA پایدار بماند؛ اگر پورت اشغال باشد، برنامه پورت آزاد دیگری انتخاب می‌کند و PWA قبلی نیاز به اصلاح یا نصب دوباره دارد.
+نسخه پیش‌فرض روی Windows x64، با Node و SQLite همراه بسته و بدون نیاز به نصب Node، اینترنت یا هاست اجرا می‌شود. فایل MAKAN-STOCK.exe را باز کنید؛ برنامه در پنجره مستقل باز می‌شود. پورت آخر در data/port.json حفظ می‌شود تا نشانی میان‌بر مرورگر و PWA پایدار بماند؛ اگر پورت اشغال باشد، برنامه پورت آزاد دیگری انتخاب می‌کند و PWA قبلی نیاز به اصلاح یا نصب دوباره دارد.
 
 ## نصب کاربری و اطلاعات
 
-نصب‌کننده MAKAN-STOCK-Setup-1.3.0-Windows-x64.exe فایل‌ها را در %LOCALAPPDATA%/AnbarOne کپی می‌کند و میان‌بر دسکتاپ و Start می‌سازد. نصب دوباره اطلاعات مقصد را جایگزین نمی‌کند. نصب‌کننده واقعی EXE است و امضای دیجیتال تجاری ندارد. اطلاعات در data/inventory.sqlite، پشتیبان کامل در data/backups و گزارش‌های روزانه در data/reports قرار دارند. SQLite رمزگذاری دیسکی داخلی ندارد؛ دسترسی فایل تابع حساب ویندوز و حفاظت دیسک میزبان است.
+نصب‌کننده MAKAN-STOCK-Setup-1.6.1-Windows-x64.exe فایل‌ها را در %LOCALAPPDATA%/AnbarOne کپی می‌کند و میان‌بر دسکتاپ و Start می‌سازد. نصب دوباره اطلاعات مقصد را جایگزین نمی‌کند. نصب‌کننده واقعی EXE است و امضای دیجیتال تجاری ندارد. اطلاعات در data/inventory.sqlite، پشتیبان کامل در data/backups و گزارش‌های روزانه در data/reports قرار دارند. SQLite رمزگذاری دیسکی داخلی ندارد؛ دسترسی فایل تابع حساب ویندوز و حفاظت دیسک میزبان است.
 
 پیش از ارتقا از برنامه قبلی پشتیبان JSON و پشتیبان کامل بگیرید. از نصب یک نسخه قدیمی روی داده‌ای که با قابلیت‌های جدید ساخته شده خودداری کنید. بازیابی JSON حساب‌ها را منتقل نمی‌کند؛ کپی کامل دیتابیس باید فقط هنگام توقف برنامه انجام شود. کل پوشه data را کپی کنید تا فایل‌های همراه نیز حفظ شوند. نصب پرتابل و نصب کاربری دو محل اطلاعات مستقل‌اند، مگر هنگام اولین نصب که اطلاعات منبع به مقصد خالی منتقل می‌شوند.
 
@@ -26,9 +28,9 @@
 
 1. برنامه را ابتدا محلی اجرا کنید، حساب مدیر بسازید و از اطلاعات پشتیبان بگیرید.
 2. آن را با Stop-AnbarOne.cmd متوقف کنید.
-3. network.example.json را با نام network.json ذخیره و نام سرور، پورت و مسیر گواهی و کلید TLS معتبر خود را وارد کنید. نام میزبان باید با گواهی سازگار باشد؛ مرورگر باید گواهی را معتبر بشناسد.
+3. network.example.json را با نام network.json ذخیره و نام سرور، پورت و مسیر گواهی و کلید TLS معتبر خود را وارد کنید. نام میزبان باید با گواهی سازگار باشد؛ ویندوز و موتور برنامه باید گواهی را معتبر بشناسند.
 4. Start-Network-AnbarOne.cmd را اجرا کنید. حالت شبکه بدون حساب مدیر، گواهی، کلید و فهرست نام‌های مجاز اجرا نمی‌شود.
-5. مدیریت DNS و فایروال، انتخاب دستگاه‌های مجاز و نصب گواهی معتبر، کار مدیر شبکه است. این بسته آن‌ها را تغییر نمی‌دهد. کاربران با نشانی HTTPS نام سرور و پورت تنظیم‌شده وارد می‌شوند.
+5. مدیریت DNS و فایروال، انتخاب دستگاه‌های مجاز و نصب گواهی معتبر، کار مدیر شبکه است. این بسته آن‌ها را تغییر نمی‌دهد. کاربران با نشانی HTTPS نام سرور و پورت تنظیم‌شده وارد می‌شوند؛ Connect-Server.cmd همین نشانی را برای پنجره مستقل ذخیره می‌کند.
 6. سرور شبکه را در همان پنجره با Ctrl+C متوقف کنید. برای پاک‌سازی فایل running.json پس از توقف غیرعادی، Start-AnbarOne.cmd وجود فرایند قبلی را بررسی می‌کند؛ داده inventory.sqlite را حذف نکنید.
 
 معماری فعلی یک فرایند Node با SQLite و وضعیت تجمیعی است؛ برای کسب‌وکار کوچک/متوسط قابل ارزیابی است، اما برای بار سازمانی آزمون بار، بازیابی بحران، مهاجرت به جداول رابطه‌ای و PostgreSQL، مدیریت کلیدها، SSO/MFA و پایش لازم است. این نسخه گواهی آمادگی سازمانی ندارد و مهاجرت PostgreSQL انجام نشده است.
@@ -36,3 +38,10 @@
 ## محدوده سرویس‌های بیرونی
 
 Webhookهای امضاشده و کلیدهای محدود وجود دارند، اما اتصال به شرکت حمل، ایمیل، فروشگاه یا سرویس‌های واقعی نیاز به انتخاب سرویس، تنظیم حساب و آزمون همان اتصال دارد. ایمیل یا پیام خودکار به اشخاص ارسال نشده است. گزارش زمان‌بندی‌شده در این نسخه CSV روی دیسک و اعلان درون‌برنامه‌ای است، روزانه و هنگام روشن بودن سرور.
+
+
+1.5 desktop: bundled Electron window and local Node backend. No external browser or first-run runtime download is required. Each company workspace runs its own backend/database; see README and manual chapters36–40.
+
+
+## 1.6 additions
+Operations module implements compensating movements, loans/files, kits, capacity, recalls, counts and manual connector templates. Native HTTPS selection keeps authentication on the shared server; no certificate bypass. Consolidation authenticates each local company through its own scoped API, passes passwords over stdin and writes an escaped read-only HTML report. Attachment bytes stay in aggregate company state/SQLite and owner backups; metadata-only state responses are not full backups. This architecture remains a single-process SQLite aggregate and is not enterprise load certified.

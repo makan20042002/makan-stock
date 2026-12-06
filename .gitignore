@@ -11,5 +11,6 @@ installed.json
 .env
 .DS_Store
 
-release-assets/
-*.bundle
+/desktop/
+/build/
+/node_modules/

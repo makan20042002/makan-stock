@@ -1,0 +1,5 @@
+import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),runtime=path.resolve(process.argv[2]||'build/electron/node_modules/electron/dist');
+if(!fs.existsSync(path.join(runtime,'electron.exe'))||fs.readFileSync(path.join(runtime,'version'),'utf8').trim().replace(/^v/,'')!=='44.9.0')throw Error('Official Electron 44.9.0 Windows x64 runtime required');
+const target=path.join(root,'desktop');fs.mkdirSync(target,{recursive:true});fs.cpSync(runtime,target,{recursive:true});fs.renameSync(path.join(target,'electron.exe'),path.join(target,'MAKAN-STOCK-Desktop.exe'));fs.cpSync(path.join(root,'desktop-app'),path.join(target,'resources','app'),{recursive:true});
+fs.writeFileSync(path.join(target,'RUNTIME-PROVENANCE.txt'),'Electron 44.9.0 Windows x64\nOfficial npm electron package; @electron/get downloaded the binary and verified packaged SHA256 checksums.\nhttps://github.com/electron/electron/releases/tag/v44.9.0\nKeep LICENSE and LICENSES.chromium.html with redistributions.\n');console.log(target);

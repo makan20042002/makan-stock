@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {gregorianDate,persianDate} from '../dist/persian-calendar.mjs';
+test('Solar Hijri entry round-trips Persian/Arabic digits and leap-year boundaries',()=>{assert.equal(gregorianDate('۱۴۰۵/۰۷/۳۰'),'2026-10-22');assert.equal(gregorianDate('١٤٠٥/٠٧/٣٠'),'2026-10-22');assert.equal(persianDate('2026-10-22'),'1405/07/30');assert.equal(gregorianDate('1399/12/30'),'2021-03-20');assert.throws(()=>gregorianDate('1400/12/30'));assert.throws(()=>gregorianDate('1405/07/31'));for(let y=2000;y<=2035;y++)for(let m=1;m<=12;m++){const iso=`${y}-${String(m).padStart(2,'0')}-15`;assert.equal(gregorianDate(persianDate(iso)),iso)}});

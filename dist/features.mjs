@@ -160,8 +160,8 @@ export const features=[
     ],
     "status": "Partial",
     "note": [
-      "پیشنهاد جایگاه بر اساس ظرفیت تعداد نوع کالا؛ بدون ظرفیت حجمی/وزنی یا قواعد پیچیده جانمایی.",
-      "SKU-count capacity and automatic eligible bin selection; no volumetric/weight rules."
+      "ظرفیت تعداد نوع، وزن و حجم و رد جایگاه نامناسب؛ بدون قواعد فضایی پیچیده.",
+      "Product-count, weight/volume limits; no spatial rule engine."
     ]
   },
   {
@@ -248,8 +248,8 @@ export const features=[
     ],
     "status": "Partial",
     "note": [
-      "در قواعد ثبت می‌شود؛ پیش‌بینی آماری بر اساس زمان تأمین ندارد.",
-      "Stored on rules; no statistical lead-time forecast."
+      "برآورد آماری با زمان تأمین و ذخیره روزانه قابل تنظیم؛ پارامترها باید با شرایط واقعی بازبینی شوند.",
+      "Statistical demand baseline with adjustable lead and safety days; review parameters against actual conditions."
     ]
   },
   {
@@ -391,8 +391,8 @@ export const features=[
     ],
     "status": "Partial",
     "note": [
-      "صف چندسفارشی مرتب بر اساس کد جایگاه؛ الگوریتم فاصله و بهینه‌سازی مسیر ندارد.",
-      "Cross-order allocation queue by location code; no distance optimization."
+      "گروه برداشت واقعی، اسکن اقلام، قفل سفارش و پایان اتمی اضافه شده؛ بهینه‌سازی فاصله‌محور ندارد.",
+      "Real multi-order waves, barcode scans, order locks and atomic completion; no distance-based routing."
     ]
   },
   {
@@ -422,10 +422,10 @@ export const features=[
       "اتصال مستقیم شرکت حمل",
       "Carrier integrations"
     ],
-    "status": "Planned",
+    "status": "Partial",
     "note": [
-      "",
-      ""
+      "طبق درخواست، قالب قابل ویرایش، پرونده حمل، وضعیت و خروجی ارسال دارد؛ اتصال زنده و خرید برچسب ندارد.",
+      "Editable templates, shipping records, status history and manifest export; no live carrier calls or label purchase."
     ]
   },
   {
@@ -721,8 +721,8 @@ export const features=[
     ],
     "status": "Partial",
     "note": [
-      "وب‌اپ و نمای موبایل موجود است؛ دسترسی مشترک نیاز به HTTPS شبکه دارد. اپ بومی Android/iOS ساخته نشده است.",
-      "PWA/mobile web; shared access requires configured HTTPS server. No native app."
+      "پنجره مستقل ویندوز با موتور همراه؛ نسخه نصب و پرتابل نیاز به مرورگر خارجی ندارد. شبکه نیازمند سرور HTTPS مشترک است.",
+      "Standalone Windows window with bundled runtime; no external browser for setup/portable. Network sync requires a shared HTTPS server."
     ]
   },
   {
@@ -752,10 +752,10 @@ export const features=[
       "چندشرکتی و ورود یکپارچه/دومرحله‌ای",
       "Multi-company, SSO & MFA"
     ],
-    "status": "Planned",
+    "status": "Partial",
     "note": [
-      "",
-      ""
+      "شرکت مستقل و گزارش خواندنی با ورود جدا؛ بدون SSO/MFA.",
+      "Isolated workspaces and separately authenticated consolidation; no SSO/MFA."
     ]
   },
   {
@@ -763,10 +763,10 @@ export const features=[
       "پیش‌بینی تقاضا و هوش مصنوعی",
       "Demand forecasting & AI"
     ],
-    "status": "Planned",
+    "status": "Partial",
     "note": [
-      "",
-      ""
+      "میانگین و روز هفته با حداقل سابقه؛ بدون AI یا فصل سال.",
+      "Average/weekday baseline; no AI or annual seasonality."
     ]
   },
   {
@@ -774,10 +774,10 @@ export const features=[
       "کالای ترکیبی، مونتاژ و تولید",
       "Kits, assemblies & manufacturing"
     ],
-    "status": "Planned",
+    "status": "Partial",
     "note": [
-      "ماژول جداگانه؛ در هسته انبار فعلی نیست.",
-      "Separate future module, not in the inventory core."
+      "BOM، مصرف FIFO/FEFO، خروجی بهادار و برگشت کل سند؛ بدون MRP/دستمزد.",
+      "BOM assembly, layer costs and atomic reversal; no MRP/labor planning."
     ]
   },
   {
@@ -789,6 +789,292 @@ export const features=[
     "note": [
       "مطابق تصمیم شما ساخته نمی‌شود.",
       "Excluded by your approved product scope."
+    ]
+  },
+  {
+    "name": [
+      "حذف و بازگردانی کالا با حفظ سوابق",
+      "Product deletion and restore with retained history"
+    ],
+    "status": "Implemented",
+    "note": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "پاک‌سازی محافظت‌شده کالاهای نمونه",
+      "Protected cleanup of unused samples"
+    ],
+    "status": "Implemented",
+    "note": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "حواله تحویل چندقلمی و اشخاص",
+      "Multi-item handover with sender and recipient"
+    ],
+    "status": "Implemented",
+    "note": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "گزارش تحویل مستقل از حذف یا تغییر کالا",
+      "Immutable product snapshots in handover reports"
+    ],
+    "status": "Implemented",
+    "note": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "تاریخچه اصلاح وضعیت رسید",
+      "Append-only receipt amendment history"
+    ],
+    "status": "Implemented",
+    "note": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "افزودن قلم خروج با اسکن کد",
+      "Scan-to-add issue lines"
+    ],
+    "status": "Implemented",
+    "note": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "نمایش درشت و میانبرهای کار روزانه",
+      "Large text and everyday task shortcuts"
+    ],
+    "status": "Implemented",
+    "note": [
+      "",
+      ""
+    ]
+  },
+  {
+    "name": [
+      "پنجره مستقل ویندوز با موتور نمایش همراه",
+      "Standalone Windows desktop with bundled runtime"
+    ],
+    "status": "Implemented",
+    "note": [
+      "نسخه ۱.۵؛ حدود عملیاتی در راهنما آمده است.",
+      "Version 1.5; operational scope documented in the manual."
+    ]
+  },
+  {
+    "name": [
+      "گروه برداشت با اسکن و جلوگیری از تعارض",
+      "Scanned picking waves with order locking"
+    ],
+    "status": "Implemented",
+    "note": [
+      "نسخه ۱.۵؛ حدود عملیاتی در راهنما آمده است.",
+      "Version 1.5; operational scope documented in the manual."
+    ]
+  },
+  {
+    "name": [
+      "برآورد پایه تقاضا و درخواست خرید از پیشنهاد",
+      "Baseline demand planning and purchase requests"
+    ],
+    "status": "Implemented",
+    "note": [
+      "نسخه ۱.۵؛ حدود عملیاتی در راهنما آمده است.",
+      "Version 1.5; operational scope documented in the manual."
+    ]
+  },
+  {
+    "name": [
+      "قالب حمل و تاریخچه پرونده محموله",
+      "Carrier templates and shipment status history"
+    ],
+    "status": "Implemented",
+    "note": [
+      "نسخه ۱.۵؛ حدود عملیاتی در راهنما آمده است.",
+      "Version 1.5; operational scope documented in the manual."
+    ]
+  },
+  {
+    "name": [
+      "فضای مستقل شرکت‌ها با حساب و دیتابیس جدا",
+      "Isolated company accounts and databases"
+    ],
+    "status": "Implemented",
+    "note": [
+      "نسخه ۱.۵؛ حدود عملیاتی در راهنما آمده است.",
+      "Version 1.5; operational scope documented in the manual."
+    ]
+  },
+  {
+    "name": [
+      "اصلاح عملیات با گردش جبرانی",
+      "Compensating transaction corrections"
+    ],
+    "status": "Implemented",
+    "note": [
+      "فقط عملیات دارای منشأ نسخه ۱.۶؛ محدودیت وابستگی موجودی.",
+      "New 1.6 provenance required; dependent stock protected."
+    ]
+  },
+  {
+    "name": [
+      "امانت و برگشت جزئی با یادآور",
+      "Loans, partial returns and reminders"
+    ],
+    "status": "Implemented",
+    "note": [
+      "برگشت به قرنطینه؛ تاریخچه ثابت و مانده نزد گیرنده.",
+      "Quarantined returns, immutable history and outstanding balances."
+    ]
+  },
+  {
+    "name": [
+      "پیوست رسید و تصویر امضا با رضایت",
+      "Receipt files and consented signature images"
+    ],
+    "status": "Implemented",
+    "note": [
+      "۲ مگابایت هر فایل، ۴۰ مگابایت مجموع؛ بدون احراز هویت امضا.",
+      "2 MiB/file, 40 MiB total; no signer identity verification."
+    ]
+  },
+  {
+    "name": [
+      "بررسی پشتیبان بدون تغییر داده",
+      "Non-mutating backup validation"
+    ],
+    "status": "Implemented",
+    "note": [
+      "checksum و قواعد موجودی؛ مستقل از بازیابی.",
+      "Checksum and domain validation, separate from restore."
+    ]
+  },
+  {
+    "name": [
+      "کیت و مونتاژ ساده با برگشت سند",
+      "Basic kit assembly and reversal"
+    ],
+    "status": "Implemented",
+    "note": [
+      "خروجی بدون رهگیری؛ حداکثر ۵۰ جزء؛ بدون MRP.",
+      "Untracked output, max 50 components; no MRP."
+    ]
+  },
+  {
+    "name": [
+      "کنترل وزن و حجم جایگاه",
+      "Bin weight and volume limits"
+    ],
+    "status": "Implemented",
+    "note": [
+      "نیازمند مشخصات واحد پایه کالا.",
+      "Requires base-unit product dimensions."
+    ]
+  },
+  {
+    "name": [
+      "ABC با تفکیک ارز",
+      "Currency-separated ABC analysis"
+    ],
+    "status": "Implemented",
+    "note": [
+      "بر اساس خروج و ارزش؛ بهای مرجع مشخص است.",
+      "Outbound-value ranking with reference-cost flags."
+    ]
+  },
+  {
+    "name": [
+      "برنامه و کار شمارش دوره‌ای کور",
+      "Blind cycle-count schedules and tasks"
+    ],
+    "status": "Implemented",
+    "note": [
+      "ایجاد کارهای سررسید دستی؛ تأیید جداگانه.",
+      "Due tasks generated manually, separately approved."
+    ]
+  },
+  {
+    "name": [
+      "فراخوان سری ساخت و ردیابی تحویل",
+      "Batch recalls and handover tracing"
+    ],
+    "status": "Implemented",
+    "note": [
+      "قرنطینه موجودی فعلی/بعدی؛ رفع فراخوان نیازمند بررسی.",
+      "Current/future batch quarantine; separate inspection after closure."
+    ]
+  },
+  {
+    "name": [
+      "قالب عنوان، لوگو و اندازه لیبل",
+      "Print branding and label dimensions"
+    ],
+    "status": "Implemented",
+    "note": [
+      "پیش‌نمایش و چاپ؛ بدون طراح آزاد یا برچسب رسمی حمل.",
+      "Preview/print; no freeform designer or official carrier label."
+    ]
+  },
+  {
+    "name": [
+      "ورود دستی سفارش از قالب سرویس",
+      "Manual external-order template import"
+    ],
+    "status": "Implemented",
+    "note": [
+      "CSV استاندارد sku/qty و کنترل شناسه تکراری؛ اتصال زنده ندارد.",
+      "Normalized sku/qty CSV and external-ID deduplication; no live sync."
+    ]
+  },
+  {
+    "name": [
+      "ورود تاریخ با تقویم شمسی",
+      "Solar Hijri date entry"
+    ],
+    "status": "Implemented",
+    "note": [
+      "تقویم انتخابی، ارقام فارسی/عربی/لاتین و اعتبار روز.",
+      "Picker, Persian/Arabic/Latin digits and valid-day checks."
+    ]
+  },
+  {
+    "name": [
+      "انتخاب سرور HTTPS در پنجره ویندوز",
+      "Native HTTPS server selector"
+    ],
+    "status": "Implemented",
+    "note": [
+      "بدون دورزدن گواهی؛ استقرار مشتری نیازمند آزمون میدانی.",
+      "No certificate bypass; customer deployment needs field validation."
+    ]
+  },
+  {
+    "name": [
+      "گزارش خواندنی تجمیع شرکت‌ها",
+      "Read-only company consolidation"
+    ],
+    "status": "Implemented",
+    "note": [
+      "ورود مستقل هر شرکت و رعایت انبار مجاز؛ ارز جدا.",
+      "Separate company authentication and warehouse scope; currencies separate."
     ]
   }
 ];

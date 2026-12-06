@@ -1,0 +1,473 @@
+{
+  "version": 2,
+  "revision": 1,
+  "products": [
+    {
+      "id": "p1",
+      "sku": "EL-1001",
+      "name": "کیبورد بی‌سیم",
+      "en": "Wireless keyboard",
+      "category": "cat1",
+      "unit": "pcs",
+      "price": 2400000,
+      "min": 20,
+      "target": 60,
+      "tracking": "none",
+      "brand": "br1",
+      "currency": "IRR",
+      "barcode": "626100100001",
+      "policy": "FIFO",
+      "active": true,
+      "_revision": 0,
+      "description": "",
+      "image": "",
+      "group": "",
+      "attributes": {},
+      "conversions": []
+    },
+    {
+      "id": "p2",
+      "sku": "EL-1002",
+      "name": "ماوس اپتیکال",
+      "en": "Optical mouse",
+      "category": "cat1",
+      "unit": "pcs",
+      "price": 850000,
+      "min": 25,
+      "target": 80,
+      "tracking": "none",
+      "brand": "br1",
+      "currency": "IRR",
+      "barcode": "626100100002",
+      "policy": "FIFO",
+      "active": true,
+      "_revision": 0,
+      "description": "",
+      "image": "",
+      "group": "",
+      "attributes": {},
+      "conversions": []
+    },
+    {
+      "id": "p3",
+      "sku": "PK-2001",
+      "name": "کارتن بسته‌بندی",
+      "en": "Shipping carton",
+      "category": "cat2",
+      "unit": "pcs",
+      "price": 120000,
+      "min": 100,
+      "target": 300,
+      "tracking": "none",
+      "brand": "br1",
+      "currency": "IRR",
+      "barcode": "626100100003",
+      "policy": "FIFO",
+      "active": true,
+      "_revision": 0,
+      "description": "",
+      "image": "",
+      "group": "",
+      "attributes": {},
+      "conversions": []
+    },
+    {
+      "id": "p4",
+      "sku": "FD-3001",
+      "name": "قهوه عربیکا",
+      "en": "Arabica coffee",
+      "category": "cat3",
+      "unit": "kg",
+      "price": 6800000,
+      "min": 15,
+      "target": 40,
+      "tracking": "lot",
+      "brand": "br1",
+      "currency": "IRR",
+      "barcode": "626100100004",
+      "policy": "FEFO",
+      "active": true,
+      "_revision": 0,
+      "description": "",
+      "image": "",
+      "group": "",
+      "attributes": {},
+      "conversions": []
+    },
+    {
+      "id": "p5",
+      "sku": "SN-4001",
+      "name": "اسکنر دستی",
+      "en": "Handheld scanner",
+      "category": "cat1",
+      "unit": "pcs",
+      "price": 15000000,
+      "min": 2,
+      "target": 5,
+      "tracking": "serial",
+      "brand": "br1",
+      "currency": "IRR",
+      "barcode": "626100100005",
+      "policy": "FIFO",
+      "active": true,
+      "_revision": 0,
+      "description": "",
+      "image": "",
+      "group": "",
+      "attributes": {},
+      "conversions": []
+    }
+  ],
+  "warehouses": [
+    {
+      "id": "w1",
+      "name": "انبار مرکزی",
+      "en": "Central warehouse",
+      "location": "تهران"
+    },
+    {
+      "id": "w2",
+      "name": "انبار شعبه",
+      "en": "Branch warehouse",
+      "location": "کرج"
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc1",
+      "warehouse": "w1",
+      "name": "A / 01 / 01",
+      "en": "A / 01 / 01",
+      "_revision": 0,
+      "parent": "",
+      "kind": "bin"
+    },
+    {
+      "id": "loc2",
+      "warehouse": "w2",
+      "name": "B / 01 / 01",
+      "en": "B / 01 / 01",
+      "_revision": 0,
+      "parent": "",
+      "kind": "bin"
+    }
+  ],
+  "stock": [
+    {
+      "id": "97051a54-c383-4331-aab1-56e347041fb7",
+      "product": "p1",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 132,
+      "reserved": 0,
+      "lot": "",
+      "serial": "",
+      "expiry": "",
+      "receivedAt": "2026-10-19T10:03:22.090Z",
+      "status": "available",
+      "unitCost": 2400000,
+      "costCurrency": "IRR",
+      "costBasis": "reference"
+    },
+    {
+      "id": "c9fd0592-c8f2-45ec-8297-f70bbfc6c00a",
+      "product": "p2",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 12,
+      "reserved": 0,
+      "lot": "",
+      "serial": "",
+      "expiry": "",
+      "receivedAt": "2026-10-19T10:03:22.090Z",
+      "status": "available",
+      "unitCost": 850000,
+      "costCurrency": "IRR",
+      "costBasis": "reference"
+    },
+    {
+      "id": "d1312169-980d-4dcb-9fda-f1e7aca6060d",
+      "product": "p3",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 340,
+      "reserved": 0,
+      "lot": "",
+      "serial": "",
+      "expiry": "",
+      "receivedAt": "2026-10-19T10:03:22.090Z",
+      "status": "available",
+      "unitCost": 120000,
+      "costCurrency": "IRR",
+      "costBasis": "reference"
+    },
+    {
+      "id": "0e51d971-9781-4a3e-b940-554eb7213223",
+      "product": "p4",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 24,
+      "reserved": 0,
+      "lot": "LOT-01",
+      "serial": "",
+      "expiry": "2026-12-18",
+      "receivedAt": "2026-10-19T10:03:22.090Z",
+      "status": "available",
+      "unitCost": 6800000,
+      "costCurrency": "IRR",
+      "costBasis": "reference"
+    },
+    {
+      "id": "e07ccf50-509c-4170-9b1c-8a8fa2e6ec05",
+      "product": "p1",
+      "warehouse": "w2",
+      "location": "loc2",
+      "qty": 35,
+      "reserved": 0,
+      "lot": "",
+      "serial": "",
+      "expiry": "",
+      "receivedAt": "2026-10-19T10:03:22.090Z",
+      "status": "available",
+      "unitCost": 2400000,
+      "costCurrency": "IRR",
+      "costBasis": "reference"
+    },
+    {
+      "id": "d3304baf-7b70-41b1-a028-4d24a2d43667",
+      "product": "p5",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 1,
+      "reserved": 0,
+      "lot": "",
+      "serial": "SN-001",
+      "expiry": "",
+      "receivedAt": "2026-10-19T10:03:22.090Z",
+      "status": "available",
+      "unitCost": 15000000,
+      "costCurrency": "IRR",
+      "costBasis": "reference"
+    },
+    {
+      "id": "d2689059-5f7c-46cc-a1bc-307f692a0a57",
+      "product": "p5",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 1,
+      "reserved": 0,
+      "lot": "",
+      "serial": "SN-002",
+      "expiry": "",
+      "receivedAt": "2026-10-19T10:03:22.090Z",
+      "status": "available",
+      "unitCost": 15000000,
+      "costCurrency": "IRR",
+      "costBasis": "reference"
+    }
+  ],
+  "movements": [
+    {
+      "id": "101954ee-f5e7-41b4-abc6-76b407d881ed",
+      "product": "p1",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": -10,
+      "type": "issue",
+      "at": "2026-10-19T10:03:22.093Z",
+      "lot": "",
+      "serial": "",
+      "ref": "c6f98dad-c804-465e-a17d-449d2c4b96b9"
+    },
+    {
+      "id": "c537577c-e54d-4dc6-af90-36ea6af7b7a8",
+      "product": "p1",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 142,
+      "type": "opening",
+      "at": "2026-10-19T10:03:22.090Z",
+      "lot": "",
+      "serial": "",
+      "ref": "opening"
+    },
+    {
+      "id": "a5353d5b-eee6-4f97-9f13-af431a398b5e",
+      "product": "p2",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 12,
+      "type": "opening",
+      "at": "2026-10-19T10:03:22.090Z",
+      "lot": "",
+      "serial": "",
+      "ref": "opening"
+    },
+    {
+      "id": "f5a1cede-0829-4ada-a613-4142aea3a733",
+      "product": "p3",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 340,
+      "type": "opening",
+      "at": "2026-10-19T10:03:22.090Z",
+      "lot": "",
+      "serial": "",
+      "ref": "opening"
+    },
+    {
+      "id": "c08556d3-45f5-4bec-b084-6bda1d94b557",
+      "product": "p4",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 24,
+      "type": "opening",
+      "at": "2026-10-19T10:03:22.090Z",
+      "lot": "LOT-01",
+      "serial": "",
+      "ref": "opening"
+    },
+    {
+      "id": "068fc466-0b3f-41b9-a6b8-61ae0990401b",
+      "product": "p1",
+      "warehouse": "w2",
+      "location": "loc2",
+      "qty": 35,
+      "type": "opening",
+      "at": "2026-10-19T10:03:22.090Z",
+      "lot": "",
+      "serial": "",
+      "ref": "opening"
+    },
+    {
+      "id": "9396e2b3-179f-4a8b-833f-ef1f46ea8b3d",
+      "product": "p5",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 1,
+      "type": "opening",
+      "at": "2026-10-19T10:03:22.090Z",
+      "lot": "",
+      "serial": "SN-001",
+      "ref": "opening"
+    },
+    {
+      "id": "1a6ba926-eaae-45db-9739-d900f769910a",
+      "product": "p5",
+      "warehouse": "w1",
+      "location": "loc1",
+      "qty": 1,
+      "type": "opening",
+      "at": "2026-10-19T10:03:22.090Z",
+      "lot": "",
+      "serial": "SN-002",
+      "ref": "opening"
+    }
+  ],
+  "transfers": [],
+  "orders": [],
+  "contacts": [
+    {
+      "id": "c1",
+      "name": "شرکت آریا",
+      "type": "supplier",
+      "email": "",
+      "phone": "",
+      "address": "",
+      "_revision": 0
+    },
+    {
+      "id": "c2",
+      "name": "فروشگاه سپهر",
+      "type": "customer",
+      "email": "",
+      "phone": "",
+      "address": "",
+      "_revision": 0
+    }
+  ],
+  "counts": [],
+  "prices": [],
+  "reminders": [],
+  "notifications": [],
+  "audit": [
+    {
+      "id": "c6f98dad-c804-465e-a17d-449d2c4b96b9",
+      "actor": "legacy-user",
+      "action": "issue",
+      "at": "2026-10-19T10:03:22.093Z",
+      "reason": "",
+      "detail": {
+        "type": "issue",
+        "product": "p1",
+        "warehouse": "w1",
+        "qty": 10,
+        "originalQty": 10,
+        "originalUnit": "pcs"
+      }
+    }
+  ],
+  "requests": [],
+  "categories": [
+    {
+      "id": "cat1",
+      "name": "الکترونیک",
+      "en": "Electronics",
+      "_revision": 0
+    },
+    {
+      "id": "cat2",
+      "name": "بسته‌بندی",
+      "en": "Packaging",
+      "_revision": 0
+    },
+    {
+      "id": "cat3",
+      "name": "مواد غذایی",
+      "en": "Food",
+      "_revision": 0
+    }
+  ],
+  "brands": [
+    {
+      "id": "br1",
+      "name": "عمومی",
+      "en": "Generic",
+      "_revision": 0
+    }
+  ],
+  "units": [
+    {
+      "id": "u1",
+      "name": "عدد",
+      "en": "Pieces",
+      "code": "pcs",
+      "_revision": 0
+    },
+    {
+      "id": "u2",
+      "name": "کیلوگرم",
+      "en": "Kilogram",
+      "code": "kg",
+      "_revision": 0
+    }
+  ],
+  "settings": {
+    "instanceId": "185e78fd-975a-4ca8-b6f6-ca10511e9160",
+    "company": "انباروان",
+    "language": "fa",
+    "calendar": "persian",
+    "timezone": "Asia/Tehran"
+  },
+  "reorderRules": [],
+  "supplierReturns": [],
+  "savedReports": [],
+  "purchaseRequests": [],
+  "qualityInspections": [],
+  "customRoles": [],
+  "automationRules": [],
+  "reportSchedules": [],
+  "transferRequests": [],
+  "exchangeRates": [],
+  "supplierQuotes": []
+}

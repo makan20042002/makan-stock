@@ -1,6 +1,6 @@
 # Portable architecture
 
-Start CMD → bundled Node x64 → launcher → loopback HTTP server → browser UI. The launcher starts a hidden detached process, opens the browser, and exits. Repeated Start reopens the running instance. Stop uses a secret-authenticated shutdown endpoint. An available port is selected. No firewall rule, Windows service, cloud hosting or external account is created.
+MAKAN-STOCK.exe → bundled Electron window → bundled Node x64 → loopback HTTP server → sandboxed renderer. The normal launcher does not open an external browser. Repeated launch focuses the company window. An optional HTTPS remote-server mode connects the same renderer to a shared backend. Stop uses a secret-authenticated shutdown endpoint. An available port is selected. No firewall rule, Windows service, cloud hosting or external account is created.
 
 The domain aggregate is versioned JSON in SQLite with BEGIN IMMEDIATE/rollback. Identity, sessions, API keys, audit chain, hooks and outbox use separate tables. This is for a small local instance; enterprise persistence must migrate to relational tables. Browser and server domain files match; all mutations authorize and execute on the server. Failed commands leave no partial changes. Idempotency binds canonical payload and actor.
 
@@ -36,3 +36,10 @@ The premium UI uses a six-group navigation, task-first dashboard, universal prod
 A service worker caches only the application shell, never API responses. A per-browser last-user snapshot and account-isolated pending queue provide limited offline operation. Queued writes are not shown as committed stock changes; server-side instance/revision checks and idempotency gate replay. Conflicts require manual review. Restore rotates the instance ID. Logout clears the current snapshot and that account's pending queue after warning about unapplied operations.
 
 Daily CSV report schedules and low-stock/expiry notification rules run while the server is active. Network mode is opt-in and requires an existing local owner, TLS certificate/key and explicit public host names. Default portable operation still binds loopback. It does not configure DNS, firewall or certificates. Multi-device HTTPS deployment and enterprise load have not been certified.
+
+
+1.5 desktop: bundled Electron window and local Node backend. No external browser or first-run runtime download is required. Each company workspace runs its own backend/database; see README and manual chapters36–40.
+
+
+## 1.6 additions
+Operations module implements compensating movements, loans/files, kits, capacity, recalls, counts and manual connector templates. Native HTTPS selection keeps authentication on the shared server; no certificate bypass. Consolidation authenticates each local company through its own scoped API, passes passwords over stdin and writes an escaped read-only HTML report. Attachment bytes stay in aggregate company state/SQLite and owner backups; metadata-only state responses are not full backups. This architecture remains a single-process SQLite aggregate and is not enterprise load certified.

@@ -1,4 +1,4 @@
-AnbarOne 1.3 - MAKAN LAB
+MAKAN STOCK 1.5 - MAKAN LAB
 Original application code: MIT, Copyright 2026 Makan.
 Website: https://makanlab.tech/
 Public contact: makan20042002@gmail.com
@@ -14,3 +14,5 @@ relicensed by the application MIT license.
 
 Installer builder: Inno Setup (build tool only; not part of the runtime).
 The Persian installer translation retains its original translator notices.
+
+Electron 44.9.0 / Chromium bundled in desktop/. Electron MIT LICENSE and Chromium third-party notices LICENSES.chromium.html are included in that folder. Official distribution: https://github.com/electron/electron/releases/tag/v44.9.0
